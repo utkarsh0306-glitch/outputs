@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a0933">
+  <meta name="description" content="A magical birthday surprise for Nisha, made to celebrate a wonderful friendship.">
+  <title>Nisha's Magical Birthday ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loader" class="loader" aria-live="polite">
+    <div class="loader-stars" aria-hidden="true"></div>
+    <div class="loader-heart">♥</div>
+    <p>Ek chhota sa surprise tumhara wait kar raha hai ❤️</p>
+    <button id="enterExperience" class="btn btn-primary">Surprise shuru karein ✨</button>
+  </div>
+
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="cloud cloud-one" aria-hidden="true"></div>
+  <div class="cloud cloud-two" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div id="petals" aria-hidden="true"></div>
+  <audio id="customSong" preload="auto" loop>
+    <source src="assets/music/ytmp3free.cc_kinna-sona-full-video-marjaavaan-sidharth-m-tara-s-meet-brosjubin-n-dhvani-bhanushali-youtubemp3free.org.mp3" type="audio/mpeg">
+  </audio>
+
+  <header class="site-header">
+    <a class="love-mark" href="#hero">Made for an amazing friend <span>♥</span></a>
+    <div class="music-controls">
+      <label class="icon-btn add-song-btn" for="songPicker" title="Choose a song from your device">
+        <i class="fa-solid fa-music"></i><span>Add song</span>
+      </label>
+      <input id="songPicker" type="file" accept="audio/*" hidden>
+      <button id="musicToggle" class="icon-btn" aria-label="Toggle background music">
+        <i class="fa-solid fa-volume-xmark"></i><span>Music</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="slide-nav" aria-label="Slide navigation">
+    <button id="prevSlide" aria-label="Previous slide"><i class="fa-solid fa-chevron-up"></i></button>
+    <span id="slideCounter">01 / 11</span>
+    <button id="nextSlide" aria-label="Next slide"><i class="fa-solid fa-chevron-down"></i></button>
+  </nav>
+
+  <main>
+    <!-- 01 — Hero -->
+    <section id="hero" class="section hero">
+      <div class="moon hero-moon" aria-hidden="true"><span></span></div>
+      <div class="hero-content reveal">
+        <span class="eyebrow">29 · 06 · A day worth celebrating</span>
+        <div class="hero-heart">♥</div>
+        <p class="hero-kicker">Happy Birthday</p>
+        <h1>Nisha</h1>
+        <p class="hero-copy">Har saal tum aur bhi zyada amazing hoti ja rahi ho.</p>
+        <button class="btn btn-primary ripple" data-scroll="#welcome">Open Your Surprise ✨</button>
+      </div>
+      <a class="scroll-cue" href="#welcome"><span>Scroll to feel the magic</span><i class="fa-solid fa-arrow-down"></i></a>
+    </section>
+
+    <!-- 02 — Welcome -->
+    <section id="welcome" class="section welcome">
+      <div class="section-number">01</div>
+      <div class="glass-card welcome-card reveal">
+        <span class="eyebrow">Ek chhota sa note</span>
+        <h2 class="display">Welcome to your <em>little universe</em></h2>
+        <div id="typedWelcome" class="typed-copy"></div>
+        <button class="btn btn-ghost ripple" data-scroll="#memories">Chalo, aage chalte hain <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </section>
+
+    <!-- 03 — Memory Garden -->
+    <section id="memories" class="section memories">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Memory garden</span>
+        <h2>Thodi si yaadein, <em>bahut saara pyaar</em></h2>
+        <p>In frames ko apni favourite photos se replace karna — magic aur bhi personal ho jayega.</p>
+      </div>
+      <div class="swiper memory-swiper reveal">
+        <div class="swiper-wrapper" id="memorySlides"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </section>
+
+    <!-- 04 — Reasons -->
+    <section id="reasons" class="section reasons">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Just twenty? Impossible.</span>
+        <h2>Reasons why you’re <em>truly amazing</em></h2>
+      </div>
+      <div id="reasonGrid" class="reason-grid"></div>
+    </section>
+
+    <!-- 05 — Letter -->
+    <section id="letter" class="section letter-section">
+      <div class="section-number">04</div>
+      <article class="letter-paper reveal">
+        <div class="letter-seal">N</div>
+        <span class="eyebrow ink">Dil se, tumhare liye</span>
+        <h2>Happy Birthday, Nisha! ❤️🎉</h2>
+        <div class="letter-body">
+          <p>I hope today brings you countless reasons to smile because you truly deserve every bit of happiness. Thank you for being such an amazing person and for spreading positivity wherever you go. Your kindness, your hard work, your dedication, and the way you always keep moving forward is genuinely inspiring.</p>
+          <p>May this new year of your life be filled with beautiful memories, endless laughter, good health, and lots of success. I hope every dream you've been working so hard for slowly turns into reality. There might be ups and downs on the journey, but I know you'll always come back stronger because that's the kind of person you are.</p>
+          <p>And one wish that I genuinely want to come true is seeing you achieve your biggest milestone—<strong>1 Million Subscribers!</strong> ❤️ I hope one day your channel reaches millions of people, your content gets the recognition it deserves, and you proudly receive that <strong>Golden Play Button</strong>. I know how much effort, patience, and consistency it takes, and I truly believe you'll make it.</p>
+          <p>Never stop believing in yourself, never lose that beautiful smile, and never let anyone make you doubt your potential. Keep shining, keep growing, and keep making people smile with everything you do.</p>
+          <p>May this birthday mark the beginning of your best chapter yet—filled with happiness, achievements, unforgettable memories, and endless blessings.</p>
+          <p>Once again, <strong>Happy Birthday, Nisha!</strong> 🥳🎂✨</p>
+          <p><strong>Stay happy, stay blessed, and keep chasing your dreams. The best is yet to come.</strong> 💖🌸</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 06 — Wish Jar -->
+    <section id="wishes" class="section wish-section">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Wish jar</span>
+        <h2>Ek jar full of <em>good things</em></h2>
+        <p>Jar par tap karo. Har baar ek nayi wish sirf tumhare liye.</p>
+      </div>
+      <div class="wish-stage reveal">
+        <button id="wishJar" class="wish-jar" aria-label="Reveal a birthday wish">
+          <span class="jar-lid"></span><span class="jar-glass"><i>♥</i><i>✦</i><i>♥</i><i>✦</i><b>WISHES</b></span>
+        </button>
+        <div id="wishNote" class="wish-note">Tap the jar, birthday girl ✨</div>
+        <small><span id="wishCount">25</span> little wishes waiting</small>
+      </div>
+    </section>
+
+    <!-- 07 — Star Universe -->
+    <section id="stars" class="section star-section">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Your constellation</span>
+        <h2>Har star mein ek <em>compliment</em></h2>
+        <p>Kisi bhi chamakte star ko touch karo.</p>
+      </div>
+      <div id="constellation" class="constellation reveal" aria-label="Clickable compliment stars"></div>
+      <div id="starMessage" class="star-message">The universe has a lot to say about you.</div>
+    </section>
+
+    <!-- 08 — Gift -->
+    <section id="gift" class="section gift-section">
+      <div class="section-heading reveal">
+        <span class="eyebrow">One tiny present</span>
+        <h2>Of course, tumhare liye <em>gift bhi hai</em></h2>
+        <p>Box ko tap karo. Carefully. Ismein kaafi saari sparkle hai.</p>
+      </div>
+      <button id="giftBox" class="gift-box reveal" aria-label="Open the gift box">
+        <span class="gift-lid"><i></i></span><span class="gift-base"><i></i></span>
+      </button>
+      <div id="award" class="award">
+        <div class="award-heart">♥</div>
+        <span>OFFICIALLY PRESENTED TO NISHA</span>
+        <h3>Best Friend Award 🏆</h3>
+        <p>For being wonderfully, unapologetically you.</p>
+      </div>
+    </section>
+
+    <!-- 10 — Cake -->
+    <section id="cake" class="section cake-section">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Make a wish</span>
+        <h2>Close your eyes. <em>Wish big.</em></h2>
+        <p>Har candle par tap karke lights out karo.</p>
+      </div>
+      <div class="cake-wrap reveal">
+        <div id="candles" class="candles"></div>
+        <div class="cake-top">Happy Birthday</div>
+        <div class="cake-layer cake-layer-one"><span>✦</span><span>♥</span><span>✦</span></div>
+        <div class="cake-layer cake-layer-two"></div>
+        <div class="cake-plate"></div>
+      </div>
+      <p id="cakeStatus" class="cake-status">5 candles, 1 beautiful wish ✨</p>
+    </section>
+
+    <!-- 11 — Fireworks -->
+    <section id="celebration" class="section celebration">
+      <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+      <div id="balloons" aria-hidden="true"></div>
+      <div class="celebration-copy reveal">
+        <span class="eyebrow">The grand finale</span>
+        <h2>Happy Birthday<br><em>Nisha</em> ♥</h2>
+        <p>Aaj universe bhi tumhari party mein invited hai.</p>
+        <button id="celebrateBtn" class="btn btn-primary ripple">Celebrate Again 🎉</button>
+      </div>
+    </section>
+
+    <!-- 12 — Final -->
+    <section id="finale" class="section finale">
+      <div class="moon final-moon" aria-hidden="true"><span></span></div>
+      <div class="final-card glass-card reveal">
+        <span class="eyebrow">One last thing</span>
+        <h2>Bas itna yaad rakhna…</h2>
+        <p>Thank you for being such an important part of my life.</p>
+        <p>Kabhi change mat hona.<br>Hamesha isi tarah haste rehna.</p>
+        <div class="final-happy-emoji" aria-label="Happy face">😊</div>
+        <h3>Happy Birthday once again!</h3>
+        <div class="final-actions">
+          <button id="replayBtn" class="btn btn-primary ripple"><i class="fa-solid fa-rotate-left"></i> Replay Magic</button>
+          <button id="downloadBtn" class="btn btn-ghost ripple"><i class="fa-solid fa-download"></i> Download Memory</button>
+        </div>
+      </div>
+      <footer>Made under the same moon, to celebrate an amazing friendship — UK.</footer>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
